@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 460" width="980" height="460" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="980" height="460" fill="#f8fafc" rx="8"/>
+  <text x="490" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Tiny RISC-V Core — 5-State Multi-Cycle &amp; RV32C Decompressor Architecture</text>
+  <text x="490" y="52" text-anchor="middle" font-size="12" fill="#475569">VHDL-2008 | Target: Intel MAX 10 (10M50DAF484C7G) | Verified in ModelSim-Altera (50 MHz)</text>
+
+  <!-- Decompressor Optional Front-End -->
+  <rect x="28" y="82" width="185" height="125" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="120" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">RV32C Decompressor</text>
+  <text x="120" y="123" text-anchor="middle" font-size="11" fill="#334155">Decompressor.vhd</text>
+  <text x="120" y="145" text-anchor="middle" font-size="10.5" fill="#475569">16-bit instr16_in -&gt; 32-bit</text>
+  <text x="120" y="162" text-anchor="middle" font-size="10.5" fill="#475569">Quadrant 0 / 1 / 2</text>
+  <text x="120" y="179" text-anchor="middle" font-size="10.5" fill="#475569">is_compressed / valid / illegal</text>
+
+  <!-- Fetch / PC / IMEM -->
+  <rect x="245" y="82" width="165" height="125" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="327" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Fetch Unit (sIF)</text>
+  <text x="327" y="126" text-anchor="middle" font-size="11" fill="#334155">ProgramCounter / PC reg</text>
+  <text x="327" y="146" text-anchor="middle" font-size="11" fill="#334155">InstructionMemory.vhd</text>
+  <text x="327" y="166" text-anchor="middle" font-size="11" fill="#334155">IR register (IRWrite)</text>
+  <text x="327" y="186" text-anchor="middle" font-size="10.5" fill="#475569">ALU computes PC + 4</text>
+
+  <!-- Control FSM & Decode -->
+  <rect x="245" y="242" width="215" height="185" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="352" y="265" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">Control &amp; 5-State FSM (sID)</text>
+  <text x="352" y="285" text-anchor="middle" font-size="11" fill="#334155">MainControl.vhd + ALUControl.vhd</text>
+  <rect x="262" y="298" width="181" height="62" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+  <text x="352" y="317" text-anchor="middle" font-size="11" font-weight="600" fill="#14532d">sIF -&gt; sID -&gt; sEX</text>
+  <text x="352" y="334" text-anchor="middle" font-size="10.5" fill="#166534">sEX -&gt; sMEM (lw/sw) | sWB | sIF</text>
+  <text x="352" y="350" text-anchor="middle" font-size="10.5" fill="#166534">sMEM -&gt; sWB (lw) | sIF (sw)</text>
+  <text x="352" y="382" text-anchor="middle" font-size="10.5" fill="#334155">RV32I subset: R-type, addi,</text>
+  <text x="352" y="399" text-anchor="middle" font-size="10.5" fill="#334155">lw, sw, beq, bne + I/S/B imm</text>
+  <text x="352" y="415" text-anchor="middle" font-size="10" fill="#475569">Latched control regs in sID</text>
+
+  <!-- Register File -->
+  <rect x="445" y="82" width="165" height="125" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="527" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Register File (sID/sWB)</text>
+  <text x="527" y="125" text-anchor="middle" font-size="11" fill="#334155">RegFile.vhd</text>
+  <text x="527" y="148" text-anchor="middle" font-size="10.5" fill="#475569">rs1, rs2 -&gt; A_reg, B_reg</text>
+  <text x="527" y="166" text-anchor="middle" font-size="10.5" fill="#475569">rd &lt;- WB_data (RegWrite)</text>
+  <text x="527" y="186" text-anchor="middle" font-size="10.5" fill="#475569">x0 hardwired to zero</text>
+
+  <!-- Execute / ALU -->
+  <rect x="640" y="82" width="165" height="125" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="722" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">Execute Unit (sEX)</text>
+  <text x="722" y="125" text-anchor="middle" font-size="11" fill="#334155">ALUextended.vhd</text>
+  <text x="722" y="146" text-anchor="middle" font-size="10.5" fill="#475569">Muxed A (PC or A_reg)</text>
+  <text x="722" y="163" text-anchor="middle" font-size="10.5" fill="#475569">Muxed B (4, Imm, or B_reg)</text>
+  <text x="722" y="180" text-anchor="middle" font-size="10.5" fill="#475569">Zero_sig -&gt; BEQ / BNE PC</text>
+  <text x="722" y="196" text-anchor="middle" font-size="10" fill="#475569">Latches ALUOut</text>
+
+  <!-- Memory & GPIO -->
+  <rect x="520" y="242" width="215" height="185" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="627" y="265" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Data Memory &amp; MMIO (sMEM)</text>
+  <text x="627" y="285" text-anchor="middle" font-size="11" fill="#334155">DataMemory.vhd + GPIO.vhd</text>
+  <text x="627" y="310" text-anchor="middle" font-size="10.5" fill="#475569">MemAddr_reg &lt;- ALUOut</text>
+  <text x="627" y="328" text-anchor="middle" font-size="10.5" fill="#475569">MemWriteData_reg &lt;- B_reg</text>
+  <text x="627" y="346" text-anchor="middle" font-size="10.5" fill="#475569">Load output -&gt; MDR</text>
+  <rect x="542" y="362" width="171" height="46" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+  <text x="627" y="382" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">Memory-Mapped GPIO</text>
+  <text x="627" y="398" text-anchor="middle" font-size="10" fill="#475569">Board LEDs &amp; Buttons (SingleCycle)</text>
+
+  <!-- Writeback Mux -->
+  <rect x="780" y="242" width="170" height="185" rx="6" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.6"/>
+  <text x="865" y="265" text-anchor="middle" font-size="13" font-weight="700" fill="#6b21a8">Write-Back (sWB)</text>
+  <text x="865" y="292" text-anchor="middle" font-size="11" fill="#334155">ResSrc_ctrl_reg Mux</text>
+  <text x="865" y="316" text-anchor="middle" font-size="10.5" fill="#475569">1: MDR (from lw)</text>
+  <text x="865" y="334" text-anchor="middle" font-size="10.5" fill="#475569">0: ALUOut (R-type / addi)</text>
+  <text x="865" y="364" text-anchor="middle" font-size="10.5" fill="#6b21a8" font-weight="600">Drives RegFile wd3</text>
+  <text x="865" y="382" text-anchor="middle" font-size="10" fill="#475569">when RegWrite_drive = '1'</text>
+
+  <!-- Connectors -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <line x1="213" y1="145" x2="243" y2="145" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <line x1="410" y1="145" x2="443" y2="145" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="610" y1="145" x2="638" y2="145" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="327" y1="207" x2="327" y2="240" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 722 207 L 722 224 L 627 224 L 627 240" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 735 320 L 778 320" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 805 145 L 865 145 L 865 240" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 865 427 L 865 443 L 500 443 L 500 209" fill="none" stroke="#7e22ce" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="460" y1="325" x2="518" y2="325" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+</svg>
